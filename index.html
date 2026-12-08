@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crosshair Custom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+    <h1>CROSSHAIR CUSTOM</h1>
+    <p>Build your own custom crosshair, then place it where you want.</p>
+
+    <section class="preview">
+        <div id="crosshair">
+            <i class="arm top"></i>
+            <i class="arm bottom"></i>
+            <i class="arm left"></i>
+            <i class="arm right"></i>
+            <i class="dot"></i>
+            <i class="circle"></i>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h3>DESIGN</h3>
+        <label>Arm length <input id="size" type="range" min="2" max="80" value="22"><output id="sizeVal">22</output></label>
+        <label>Thickness <input id="thickness" type="range" min="1" max="12" value="3"><output id="thicknessVal">3</output></label>
+        <label>Centre gap <input id="gap" type="range" min="0" max="35" value="5"><output id="gapVal">5</output></label>
+        <label>Opacity <input id="opacity" type="range" min="10" max="100" value="100"><output id="opacityVal">100</output></label>
+
+        <h3>SHOW ARMS</h3>
+        <div class="checks">
+            <label><input id="top" type="checkbox" checked> Top</label>
+            <label><input id="bottom" type="checkbox" checked> Bottom</label>
+            <label><input id="left" type="checkbox" checked> Left</label>
+            <label><input id="right" type="checkbox" checked> Right</label>
+        </div>
+
+        <h3>EXTRAS</h3>
+        <div class="checks">
+            <label><input id="dotOn" type="checkbox"> Centre dot</label>
+            <label><input id="circleOn" type="checkbox"> Circle</label>
+            <label><input id="outline" type="checkbox" checked> Outline</label>
+        </div>
+
+        <label>Dot size <input id="dotSize" type="range" min="1" max="12" value="3"><output id="dotSizeVal">3</output></label>
+        <label>Circle size <input id="circleSize" type="range" min="8" max="100" value="28"><output id="circleSizeVal">28</output></label>
+    </section>
+
+    <section class="panel">
+        <h3>SCREEN POSITION</h3>
+        <label>Horizontal (left / right) <input id="offsetX" type="range" min="-700" max="700" value="0"><output id="offsetXVal">0</output></label>
+        <label>Vertical (up / down) <input id="offsetY" type="range" min="-400" max="400" value="0"><output id="offsetYVal">0</output></label>
+        <button id="reset">Reset to screen centre</button>
+    </section>
+
+    <div class="colors">
+        <label>Choose crosshair colour <input id="color" type="color" value="#ff3030"></label>
+        <label>Choose outline colour <input id="outlineColor" type="color" value="#000000"></label>
+    </div>
+
+    <div class="presets">
+        <select id="preset"><option value="">Choose preset...</option></select>
+        <button id="save">Save preset</button>
+        <button id="load">Load</button>
+    </div>
+
+    <button id="fullscreen">ENABLE FULL-PAGE PREVIEW</button>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

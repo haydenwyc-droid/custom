@@ -1,0 +1,221 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    background: #17181e;
+    color: white;
+    font-family: Segoe UI, Arial, sans-serif;
+}
+
+.app {
+    max-width: 1600px;
+    margin: auto;
+}
+
+h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 5px 0;
+}
+
+p {
+    color: #aaa;
+}
+
+.preview {
+    height: 165px;
+    background: #252a32;
+    margin: 15px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+#crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(
+        calc(-50% + var(--x, 0px)),
+        calc(-50% + var(--y, 0px))
+    );
+}
+
+.arm, .dot, .circle {
+    position: absolute;
+    display: block;
+}
+
+.arm {
+    background: var(--colour, red);
+    box-shadow: var(--outline, 0 0 0 1px black);
+}
+
+.top, .bottom {
+    width: var(--thickness, 3px);
+    height: var(--size, 22px);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.top {
+    bottom: calc(var(--gap, 5px) + 1px);
+}
+
+.bottom {
+    top: calc(var(--gap, 5px) + 1px);
+}
+
+.left, .right {
+    height: var(--thickness, 3px);
+    width: var(--size, 22px);
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.left {
+    right: calc(var(--gap, 5px) + 1px);
+}
+
+.right {
+    left: calc(var(--gap, 5px) + 1px);
+}
+
+.dot {
+    width: var(--dot-size, 3px);
+    height: var(--dot-size, 3px);
+    background: var(--colour, red);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.circle {
+    width: var(--circle-size, 28px);
+    height: var(--circle-size, 28px);
+    border: var(--thickness, 3px) solid var(--colour, red);
+    border-radius: 50%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.panel {
+    border: 1px solid #414550;
+    border-radius: 9px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 13px;
+}
+
+.panel > label {
+    display: grid;
+    grid-template-columns: 155px 1fr 35px;
+    gap: 12px;
+    align-items: center;
+    margin: 8px 0;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #ef3030;
+}
+
+output {
+    text-align: right;
+}
+
+.checks {
+    display: flex;
+    gap: 35px;
+    margin: 15px 0;
+    flex-wrap: wrap;
+}
+
+input[type="checkbox"] {
+    accent-color: red;
+}
+
+button, select {
+    background: #292d36;
+    color: white;
+    border: 1px solid #454b57;
+    border-radius: 6px;
+    padding: 11px;
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: red;
+}
+
+#reset {
+    width: 100%;
+}
+
+.colors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.colors label {
+    background: #ef3030;
+    padding: 12px;
+    text-align: center;
+    border-radius: 7px;
+}
+
+.colors label:last-child {
+    background: black;
+}
+
+.presets {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.presets select {
+    flex: 1;
+}
+
+#fullscreen {
+    width: 100%;
+    padding: 16px;
+    background: #df2525;
+    border: none;
+    font-weight: bold;
+}
+
+body.full .app > *:not(.preview) {
+    display: none;
+}
+
+body.full {
+    padding: 0;
+}
+
+body.full .preview {
+    height: 100vh;
+    margin: 0;
+}
+
+@media(max-width: 700px) {
+    .panel > label {
+        grid-template-columns: 110px 1fr 30px;
+        gap: 5px;
+    }
+
+    .colors {
+        grid-template-columns: 1fr;
+    }
+}
