@@ -1,0 +1,15 @@
+{
+  "name": "crosshair-custom",
+  "version": "1.0.0",
+  "description": "Crosshair Custom with desktop overlay",
+  "main": "main.js",
+  "scripts": {"start": "electron .", "build": "electron-builder --win"},
+  "devDependencies": {"electron": "^35.0.0", "electron-builder": "^26.0.12"},
+  "build": {
+    "appId": "com.crosshaircustom.app",
+    "productName": "Crosshair Custom",
+    "files": ["main.js","preload.js","index.html","style.css","script.js","overlay.html","overlay.css","overlay.js","package.json"],
+    "win": {"target": "nsis"},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true}
+  }
+}
